@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#E9E1DA" />
+  <path d="M96 1000V470a304 304 0 0 1 608 0v530Z" fill="#DBC8B8" />
+  <path d="M120 1000V474a280 280 0 0 1 560 0v526Z" fill="none" stroke="#A8705A" stroke-opacity=".45" stroke-width="3" />
+  <ellipse cx="400" cy="878" rx="210" ry="46" fill="#A8705A" opacity=".14" />
+  <path d="M400 540c-142 0-234 92-252 236v224h504V776c-18-144-110-236-252-236Z" fill="#BE8E75" />
+  <path d="M354 470h92v96h-92Z" fill="#BE8E75" />
+  <ellipse cx="400" cy="398" rx="104" ry="124" fill="#BE8E75" />
+  
+    <path d="M400 252c-80 0-134 56-134 132 0 30 6 54 16 72 6 10 16 8 20-4 6-18 2-44 10-66 10-28 42-48 88-48s78 20 88 48c8 22 4 48 10 66 4 12 14 14 20 4 10-18 16-42 16-72 0-76-54-132-134-132Z" fill="#4E3A33" />
+    <path d="M266 372c-10 26-12 58-6 84 4 18 18 22 24 6 8-22 2-56 8-78Z" fill="#4E3A33" />
+    <path d="M534 372c10 26 12 58 6 84-4 18-18 22-24 6-8-22-2-56-8-78Z" fill="#4E3A33" />
+  <circle cx="308" cy="470" r="9" fill="#A8705A" />
+  <circle cx="492" cy="470" r="9" fill="#A8705A" />
+  <path d="M372 606c18 10 38 10 56 0" stroke="#4E3A33" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" fill="none" />
+  <text x="400" y="962" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="10" fill="#4E3A33" opacity=".45">MB</text>
+</svg>
