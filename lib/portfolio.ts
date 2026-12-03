@@ -3,8 +3,8 @@ export type PortfolioCategory =
   | "madrinhas"
   | "formatura"
   | "penteados"
-  | "infantil"
-  | "social";
+  | "waves"
+  | "infantil";
 
 export interface PortfolioCategoryOption {
   value: PortfolioCategory;
@@ -16,8 +16,8 @@ export const portfolioCategories: PortfolioCategoryOption[] = [
   { value: "madrinhas", label: "Madrinhas" },
   { value: "formatura", label: "Formatura" },
   { value: "penteados", label: "Penteados" },
+  { value: "waves", label: "Waves" },
   { value: "infantil", label: "Infantil" },
-  { value: "social", label: "Social" },
 ];
 
 export interface PortfolioItem {
@@ -26,67 +26,74 @@ export interface PortfolioItem {
   alt: string;
 }
 
-// TODO: substituir por fotos reais (e ajustar os `alt`) quando o material do estúdio estiver disponível.
-// Os placeholders são SVGs 4:5 em public/portfolio; trocar exige editar apenas este arquivo e a pasta.
+// Foto de destaque do hero.
+export const heroImage: PortfolioItem = {
+  src: "/portfolio/noivas-01.jpeg",
+  category: "noivas",
+  alt: "Noiva com ondas laterais, maquiagem iluminada e acessório de pérolas",
+};
+
+// Fotos reais do estúdio. Trocar ou adicionar fotos exige editar apenas este
+// arquivo e a pasta public/portfolio.
 export const portfolio: PortfolioItem[] = [
   {
-    src: "/portfolio/noivas-01.svg",
+    src: "/portfolio/noivas-01.jpeg",
     category: "noivas",
-    alt: "Noiva com maquiagem suave e penteado preso",
+    alt: "Noiva com ondas laterais, maquiagem iluminada e acessório de pérolas",
   },
   {
-    src: "/portfolio/noivas-02.svg",
+    src: "/portfolio/noivas-02.jpeg",
     category: "noivas",
-    alt: "Noiva com véu e maquiagem iluminada",
+    alt: "Noiva com penteado preso, acessório de cristais e maquiagem suave",
   },
   {
-    src: "/portfolio/madrinhas-01.svg",
+    src: "/portfolio/madrinhas-01.jpg",
     category: "madrinhas",
-    alt: "Madrinha com maquiagem em tons de cobre e penteado preso",
+    alt: "Madrinha com penteado preso, mechas loiras e maquiagem iluminada",
   },
   {
-    src: "/portfolio/madrinhas-02.svg",
+    src: "/portfolio/madrinhas-02.jpeg",
     category: "madrinhas",
-    alt: "Madrinha com penteado em ondas e maquiagem natural",
+    alt: "Madrinha com cachos definidos, batom vermelho e vestido vermelho",
   },
   {
-    src: "/portfolio/formatura-01.svg",
+    src: "/portfolio/formatura-01.jpeg",
     category: "formatura",
-    alt: "Produção de formatura com olhos marcados e cabelo preso",
+    alt: "Formanda com maquiagem iluminada e cabelo em ondas laterais",
   },
   {
-    src: "/portfolio/formatura-02.svg",
+    src: "/portfolio/formatura-02.jpeg",
     category: "formatura",
-    alt: "Formanda com maquiagem iluminada e penteado semi-preso",
+    alt: "Formanda com beca e capelo, maquiagem com brilho e cabelo solto",
   },
   {
-    src: "/portfolio/penteados-01.svg",
+    src: "/portfolio/penteados-01.jpg",
     category: "penteados",
-    alt: "Penteado preso com ondas e acabamento natural",
+    alt: "Penteado preso baixo com coque ondulado e mecha solta no rosto",
   },
   {
-    src: "/portfolio/penteados-02.svg",
+    src: "/portfolio/penteados-02.jpg",
     category: "penteados",
-    alt: "Penteado semi-preso com cachos definidos",
+    alt: "Coque trançado com acabamento brilhante visto de costas",
   },
   {
-    src: "/portfolio/infantil-01.svg",
+    src: "/portfolio/waves-01.jpeg",
+    category: "waves",
+    alt: "Cabelo longo em ondas modeladas com maquiagem marcante",
+  },
+  {
+    src: "/portfolio/waves-02.jpeg",
+    category: "waves",
+    alt: "Ondas longas em tom mel e maquiagem com olhos marcados",
+  },
+  {
+    src: "/portfolio/infantil-01.jpg",
     category: "infantil",
-    alt: "Maquiagem leve e penteado para criança",
+    alt: "Criança com maquiagem leve e trança lateral finalizada com cachos",
   },
   {
-    src: "/portfolio/infantil-02.svg",
+    src: "/portfolio/infantil-02.jpg",
     category: "infantil",
-    alt: "Penteado infantil com trança e detalhe em fita",
-  },
-  {
-    src: "/portfolio/social-01.svg",
-    category: "social",
-    alt: "Maquiagem social com pele iluminada",
-  },
-  {
-    src: "/portfolio/social-02.svg",
-    category: "social",
-    alt: "Produção social para festa com penteado solto",
+    alt: "Criança com cabelo em ondas e maquiagem delicada",
   },
 ];

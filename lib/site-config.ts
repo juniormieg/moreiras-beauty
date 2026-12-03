@@ -19,14 +19,21 @@ function formatWhatsAppNumber(number: string): string {
   return number;
 }
 
-// TODO: replace with the real domain before deploy.
-const siteUrl = "https://moreirasbeauty.com.br";
+// Configurable per environment. `NEXT_PUBLIC_SITE_URL` must include the
+// protocol, e.g. `https://moreirasbeauty.com.br`.
+// TODO: confirm the real domain before the final deploy.
+const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+const siteUrl = (rawSiteUrl || "https://moreirasbeauty.com.br").replace(
+  /\/+$/,
+  "",
+);
 
 export const siteConfig = {
   name: "Estúdio Moreira'S Beauty",
   shortName: "Moreira'S Beauty",
   monogram: "MB",
   tagline: "Maquiagem e penteado para os seus momentos mais importantes.",
+  seoTitle: "Maquiagem e penteado para eventos em Coreaú-CE",
   description:
     "Maquiagem e penteado para noivas, madrinhas, formaturas e festas em Coreaú-CE. Estúdio próprio e atendimento a domicílio.",
   url: siteUrl,

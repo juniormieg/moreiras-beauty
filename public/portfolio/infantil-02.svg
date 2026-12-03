@@ -13,5 +13,4 @@
   <circle cx="308" cy="470" r="9" fill="#EFE8E1" />
   <circle cx="492" cy="470" r="9" fill="#EFE8E1" />
   <path d="M372 606c18 10 38 10 56 0" stroke="#332B27" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" fill="none" />
-  <text x="400" y="962" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="10" fill="#332B27" opacity=".45">MB</text>
 </svg>
