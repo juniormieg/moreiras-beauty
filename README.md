@@ -128,6 +128,7 @@ lib/
   whatsapp.ts             # montagem da mensagem e URL do WhatsApp
   format.ts               # formatação de telefone e preço
 public/
+  brand/                  # logo oficial (mark e lockup completo)
   portfolio/              # fotos do portfólio
 ```
 
@@ -135,9 +136,18 @@ public/
 
 ### Dados do estúdio
 
-Edite `lib/site-config.ts`. Ele concentra nome, nome curto, monograma, frase de destaque, descrição, cidade/estado, Instagram, profissionais, formatos de atendimento e formas de pagamento.
+Edite `lib/site-config.ts`. Ele concentra nome, nome curto, logo, frase de destaque, descrição, cidade/estado, Instagram, profissionais, formatos de atendimento e formas de pagamento.
 
 O número de WhatsApp **não** fica no arquivo: ele vem de `NEXT_PUBLIC_WHATSAPP_NUMBER`. A URL pública vem de `NEXT_PUBLIC_SITE_URL`, com fallback definido no mesmo arquivo.
+
+### Logo
+
+A logo oficial fica em `public/brand/`:
+
+- `logo-mark.png`: monograma usado no cabeçalho, no hero, na página 404 e nos ícones;
+- `logo-full.png`: lockup completo usado na imagem de compartilhamento.
+
+Os dois arquivos foram recortados de `public/portfolio/logoOficial.jpeg`, que permanece como original. Para trocar a logo, substitua os dois PNGs mantendo os nomes ou atualize os caminhos em `siteConfig.brand`.
 
 ### Fotos
 

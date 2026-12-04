@@ -31,7 +31,18 @@ const siteUrl = (rawSiteUrl || "https://moreirasbeauty.com.br").replace(
 export const siteConfig = {
   name: "Estúdio Moreira'S Beauty",
   shortName: "Moreira'S Beauty",
-  monogram: "MB",
+  brand: {
+    mark: {
+      src: "/brand/logo-mark.png",
+      width: 263,
+      height: 255,
+    },
+    full: {
+      src: "/brand/logo-full.png",
+      width: 548,
+      height: 391,
+    },
+  },
   tagline: "Maquiagem e penteado para os seus momentos mais importantes.",
   seoTitle: "Maquiagem e penteado para eventos em Coreaú-CE",
   description:

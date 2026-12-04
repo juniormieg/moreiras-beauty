@@ -1,4 +1,12 @@
+import { readFileSync } from "node:fs";
 import { ImageResponse } from "next/og";
+
+import { siteConfig } from "@/lib/site-config";
+
+const mark = readFileSync(
+  `${process.cwd()}/public${siteConfig.brand.mark.src}`,
+).toString("base64");
+const markSrc = `data:image/png;base64,${mark}`;
 
 export const size = {
   width: 180,
@@ -19,24 +27,14 @@ export default function AppleIcon() {
           backgroundColor: "#FAF7F4",
         }}
       >
-        <div
-          style={{
-            width: 116,
-            height: 132,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            paddingTop: 8,
-            border: "4px solid #A8705A",
-            borderTopLeftRadius: 58,
-            borderTopRightRadius: 58,
-            color: "#8E5A46",
-            fontSize: 46,
-            letterSpacing: 4,
-          }}
-        >
-          MB
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse requires a plain img */}
+        <img
+          src={markSrc}
+          alt=""
+          width={136}
+          height={132}
+          style={{ objectFit: "contain" }}
+        />
       </div>
     ),
     {

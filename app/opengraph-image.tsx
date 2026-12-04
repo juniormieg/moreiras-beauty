@@ -1,5 +1,12 @@
+import { readFileSync } from "node:fs";
 import { ImageResponse } from "next/og";
+
 import { siteConfig } from "@/lib/site-config";
+
+const fullLogo = readFileSync(
+  `${process.cwd()}/public${siteConfig.brand.full.src}`,
+).toString("base64");
+const fullLogoSrc = `data:image/png;base64,${fullLogo}`;
 
 export const alt = `${siteConfig.name} — maquiagem e penteado para eventos em ${siteConfig.location.label}`;
 export const size = {
@@ -50,46 +57,15 @@ export default function OpengraphImage() {
           }}
         />
 
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div
-            style={{
-              width: 108,
-              height: 108,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              paddingTop: 6,
-              border: "2px solid #A8705A",
-              borderTopLeftRadius: 54,
-              borderTopRightRadius: 54,
-              color: "#A8705A",
-              fontSize: 38,
-              letterSpacing: 5,
-            }}
-          >
-            {siteConfig.monogram}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div
-              style={{
-                fontSize: 20,
-                letterSpacing: 8,
-                color: "#8E5A46",
-              }}
-            >
-              ESTÚDIO
-            </div>
-            <div
-              style={{
-                marginTop: 4,
-                fontSize: 38,
-                letterSpacing: 0.5,
-                color: "#2B2B2B",
-              }}
-            >
-              {siteConfig.shortName}
-            </div>
-          </div>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse requires a plain img */}
+          <img
+            src={fullLogoSrc}
+            alt=""
+            width={210}
+            height={150}
+            style={{ objectFit: "contain" }}
+          />
         </div>
 
         <div

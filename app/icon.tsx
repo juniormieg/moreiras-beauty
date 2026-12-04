@@ -1,4 +1,12 @@
+import { readFileSync } from "node:fs";
 import { ImageResponse } from "next/og";
+
+import { siteConfig } from "@/lib/site-config";
+
+const mark = readFileSync(
+  `${process.cwd()}/public${siteConfig.brand.mark.src}`,
+).toString("base64");
+const markSrc = `data:image/png;base64,${mark}`;
 
 export const size = {
   width: 64,
@@ -19,24 +27,14 @@ export default function Icon() {
           backgroundColor: "#FAF7F4",
         }}
       >
-        <div
-          style={{
-            width: 42,
-            height: 48,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            paddingTop: 3,
-            border: "2px solid #A8705A",
-            borderTopLeftRadius: 21,
-            borderTopRightRadius: 21,
-            color: "#8E5A46",
-            fontSize: 16,
-            letterSpacing: 1.5,
-          }}
-        >
-          MB
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse requires a plain img */}
+        <img
+          src={markSrc}
+          alt=""
+          width={52}
+          height={50}
+          style={{ objectFit: "contain" }}
+        />
       </div>
     ),
     {

@@ -71,11 +71,15 @@ export function Hero() {
 
           <div
             aria-hidden="true"
-            className="absolute -bottom-5 -left-4 flex size-20 items-center justify-center rounded-t-arch border border-border bg-background sm:-bottom-6 sm:-left-6 sm:size-24"
+            className="absolute -bottom-5 -left-4 flex size-20 items-center justify-center rounded-2xl border border-border bg-background p-3 sm:-bottom-6 sm:-left-6 sm:size-24"
           >
-            <span className="pl-[0.1em] font-heading text-xl tracking-[0.18em] text-copper-deep sm:text-2xl">
-              {siteConfig.monogram}
-            </span>
+            <Image
+              src={siteConfig.brand.mark.src}
+              alt=""
+              width={siteConfig.brand.mark.width}
+              height={siteConfig.brand.mark.height}
+              className="size-full object-contain"
+            />
           </div>
         </div>
       </div>

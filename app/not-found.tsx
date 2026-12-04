@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -21,11 +22,15 @@ export default function NotFound() {
     >
       <div
         aria-hidden="true"
-        className="flex size-20 items-center justify-center rounded-t-arch border border-copper/40 bg-card sm:size-24"
+        className="flex size-20 items-center justify-center rounded-2xl border border-copper/40 bg-card p-3 sm:size-24"
       >
-        <span className="pl-[0.1em] font-heading text-xl tracking-[0.18em] text-copper-deep sm:text-2xl">
-          {siteConfig.monogram}
-        </span>
+        <Image
+          src={siteConfig.brand.mark.src}
+          alt=""
+          width={siteConfig.brand.mark.width}
+          height={siteConfig.brand.mark.height}
+          className="size-full object-contain"
+        />
       </div>
 
       <p className="mt-8 text-xs font-medium tracking-[0.22em] text-copper-deep uppercase">

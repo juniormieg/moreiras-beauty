@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
@@ -9,13 +11,15 @@ export function SiteHeader() {
           href="#inicio"
           className="group flex h-11 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <span
-            aria-hidden="true"
-            className="flex size-9 items-center justify-center rounded-t-arch border border-copper/30 bg-card transition-colors group-hover:border-copper/60 sm:size-10"
-          >
-            <span className="pl-[0.12em] font-heading text-sm tracking-[0.18em] text-copper-deep sm:text-base">
-              {siteConfig.monogram}
-            </span>
+          <span className="flex size-10 shrink-0 items-center justify-center transition-transform group-hover:scale-[1.03] sm:size-11">
+            <Image
+              src={siteConfig.brand.mark.src}
+              alt=""
+              width={siteConfig.brand.mark.width}
+              height={siteConfig.brand.mark.height}
+              loading="eager"
+              className="size-full object-contain"
+            />
           </span>
           <span
             translate="no"
