@@ -32,10 +32,12 @@ Sugestão de capturas: página inicial no topo e formulário de agendamento pree
 - Cards de serviços com botão que já inicia o agendamento com o serviço escolhido.
 - Portfólio com filtro por categoria, grid responsivo e lightbox com navegação por teclado.
 - Header fixo com blur ao rolar, revelação suave das seções e micro-interações nos cards e botões.
-- Agendamento em três etapas:
-  1. escolha dos serviços e quantidades;
+- Agendamento em três etapas, em um cartão único de wizard:
+  1. escolha dos serviços por grupo (Noivas, Sociais e Infantil), com descrição curta, detalhes expansíveis e quantidades;
   2. dados do evento, local, data, horário e observações;
-  3. resumo com total estimado e envio.
+  3. revisão com total estimado e envio.
+- Resumo em formato de comanda com subtotal, taxa de domicílio, total e a ação principal.
+- No celular, barra inferior com total e ação, além de uma comanda expansível em bottom sheet.
 - Validação em pt-BR, bloqueio de datas passadas e endereço obrigatório apenas para atendimento a domicílio.
 - Cálculo de total estimado, incluindo taxa de deslocamento para atendimento em domicílio.
 - Envio da mensagem formatada via `https://wa.me/...` em nova aba, sem armazenar dados.

@@ -57,7 +57,7 @@ export function Booking() {
       id="agendamento"
       aria-labelledby="booking-title"
       aria-busy={shouldLoad ? undefined : true}
-      className="scroll-mt-20 border-t border-border/60 bg-muted/35"
+      className="scroll-mt-24 border-t border-border/60 bg-muted/35"
     >
       {shouldLoad ? <BookingContent /> : <BookingPlaceholder />}
     </section>
@@ -84,9 +84,19 @@ function BookingPlaceholder() {
         Carregando formulário de agendamento…
       </p>
 
-      <div aria-hidden="true" className="mt-8 space-y-4">
-        <div className="h-2 w-40 rounded-full bg-border" />
-        <div className="h-64 rounded-2xl border border-border/70 bg-card" />
+      <div aria-hidden="true" className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card">
+          <div className="border-b border-border/70 bg-muted/20 px-6 py-6">
+            <div className="h-2 w-40 rounded-full bg-border" />
+            <div className="mt-5 h-8 w-56 rounded-full bg-border/70" />
+          </div>
+          <div className="space-y-3 p-6">
+            <div className="h-24 rounded-2xl bg-muted/50" />
+            <div className="h-24 rounded-2xl bg-muted/50" />
+            <div className="h-24 rounded-2xl bg-muted/50" />
+          </div>
+        </div>
+        <div className="hidden rounded-3xl border border-border/70 bg-card lg:block" />
       </div>
     </div>
   );

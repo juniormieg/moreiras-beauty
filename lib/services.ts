@@ -8,6 +8,32 @@ export type ServiceIconName =
   | "party"
   | "baby";
 
+export type ServiceGroup = "noivas" | "sociais" | "infantil";
+
+export interface ServiceGroupDefinition {
+  value: ServiceGroup;
+  label: string;
+  description: string;
+}
+
+export const serviceGroups: ServiceGroupDefinition[] = [
+  {
+    value: "noivas",
+    label: "Noivas",
+    description: "Produções para a noiva, madrinhas e família.",
+  },
+  {
+    value: "sociais",
+    label: "Sociais",
+    description: "Maquiagem e cabelo para festas e formaturas.",
+  },
+  {
+    value: "infantil",
+    label: "Infantil",
+    description: "Produção leve e confortável para crianças.",
+  },
+];
+
 export interface ServicePricing {
   /** Fixed amount charged once (e.g. the bride). */
   baseCents: number;
@@ -22,6 +48,8 @@ export interface Service {
   shortDescription: string;
   /** Full copy shown while choosing services in the booking form. */
   description: string;
+  /** Groups the service in the booking picker. */
+  group: ServiceGroup;
   priceCents: number;
   /** `true` when the price is a starting point and can change. */
   priceFrom: boolean;
@@ -43,6 +71,7 @@ export const services: Service[] = [
       "Maquiagem profissional realizada com produtos importados e de alta qualidade. Penteado personalizado, harmonizado com o seu estilo e a proposta da cerimônia. Maquiagem com durabilidade de mais de 12 horas, proporcionando segurança e um acabamento impecável ao longo de toda a celebração.",
     priceCents: 15000,
     priceFrom: false,
+    group: "noivas",
     icon: "gem",
   },
   {
@@ -53,6 +82,7 @@ export const services: Service[] = [
       "Maquiagem profissional realizada com produtos de alta qualidade. Penteado personalizado, harmonizado com o estilo e a proposta da cerimônia. Atendimento com duração média de 1h por madrinha. Maquiagem com durabilidade de mais de 12 horas, proporcionando segurança e um acabamento impecável ao longo de toda a celebração. Inclui coffee break.",
     priceCents: 7000,
     priceFrom: true,
+    group: "noivas",
     icon: "sparkles",
   },
   {
@@ -66,6 +96,7 @@ export const services: Service[] = [
     // R$ 250,00 da noiva + R$ 130,00 por madrinha (por isso "a partir de 380").
     pricing: { baseCents: 25000, perUnitCents: 13000 },
     quantityLabel: "madrinhas",
+    group: "noivas",
     icon: "crown",
   },
   {
@@ -76,6 +107,7 @@ export const services: Service[] = [
       "Maquiagem profissional realizada com produtos importados e de alta qualidade. Penteado personalizado, harmonizado com o estilo e a proposta da cerimônia. Atendimento com duração média de 2h. Maquiagem com durabilidade de até 24 horas, proporcionando segurança e um acabamento impecável ao longo de toda a celebração. Inclui a produção da mãe da noiva com todos os procedimentos sociais para a cerimônia. Inclui coffee break.",
     priceCents: 38000,
     priceFrom: false,
+    group: "noivas",
     icon: "crown",
   },
   {
@@ -86,6 +118,7 @@ export const services: Service[] = [
       "Maquiagem profissional realizada com produtos importados e de alta qualidade. Penteado personalizado, harmonizado com o estilo e a proposta da cerimônia. Atendimento com duração média de 2h. Maquiagem com durabilidade de até 24 horas, proporcionando segurança e um acabamento impecável ao longo de toda a celebração. Inclui coffee break.",
     priceCents: 25000,
     priceFrom: false,
+    group: "noivas",
     icon: "church",
   },
   {
@@ -97,6 +130,7 @@ export const services: Service[] = [
       "Maquiagem profissional com ondas modeladas no cabelo, para um acabamento elegante que acompanha a celebração do começo ao fim.",
     priceCents: 11000,
     priceFrom: false,
+    group: "sociais",
     icon: "waves",
   },
   {
@@ -108,6 +142,7 @@ export const services: Service[] = [
       "Maquiagem profissional com escova ou prancha para finalizar o cabelo do jeito que você preferir, com acabamento natural e duradouro.",
     priceCents: 10000,
     priceFrom: false,
+    group: "sociais",
     icon: "brush",
   },
   {
@@ -119,6 +154,7 @@ export const services: Service[] = [
       "Maquiagem profissional e penteado social para festas, formaturas e eventos, pensados para valorizar o seu estilo e durar a noite inteira.",
     priceCents: 13000,
     priceFrom: false,
+    group: "sociais",
     icon: "party",
   },
   {
@@ -130,12 +166,17 @@ export const services: Service[] = [
       "Maquiagem leve e penteado delicado para crianças em festas e ocasiões especiais, com produtos adequados e acabamento confortável.",
     priceCents: 7000,
     priceFrom: false,
+    group: "infantil",
     icon: "baby",
   },
 ];
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((service) => service.slug === slug);
+}
+
+export function getServicesByGroup(group: ServiceGroup): Service[] {
+  return services.filter((service) => service.group === group);
 }
 
 export interface PriceItem {
