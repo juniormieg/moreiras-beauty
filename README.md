@@ -4,7 +4,7 @@ Site vitrine de uma página para o **Estúdio Moreira'S Beauty**, estúdio de ma
 
 Não há backend: o site é estático/SSG e os dados do formulário não passam por nenhum servidor.
 
-> **Status atual:** a página publicada tem Hero, Serviços, Portfólio e Agendamento. As seções de Preços, Atendimento, Sobre, Depoimentos e Rodapé já têm arquivos em `components/sections/`, mas ainda não estão montadas em `app/page.tsx`.
+> **Status atual:** a página publicada tem Hero, Serviços, Portfólio, Atendimento e Agendamento. As seções de Preços, Sobre, Depoimentos e Rodapé já têm arquivos em `components/sections/`, mas ainda não estão montadas em `app/page.tsx`.
 
 ## Prints
 
@@ -31,6 +31,7 @@ Sugestão de capturas: página inicial no topo e formulário de agendamento pree
 - Hero com carrossel automático de fotos em moldura de arco e chamada para o WhatsApp.
 - Cards de serviços com botão que já inicia o agendamento com o serviço escolhido.
 - Portfólio com filtro por categoria, grid responsivo e lightbox com navegação por teclado.
+- Atendimento com estúdio climatizado em Coreaú-CE, atendimento a domicílio, marcas de produtos profissionais e formas de pagamento.
 - Header fixo com blur ao rolar, revelação suave das seções e micro-interações nos cards e botões.
 - Agendamento em três etapas, em um cartão único de wizard:
   1. escolha dos serviços por grupo (Noivas, Sociais e Infantil), com descrição curta, detalhes expansíveis e quantidades;
@@ -176,11 +177,11 @@ Edite `lib/services.ts`:
 
 A taxa de atendimento a domicílio fica em `HOME_VISIT_FEE_CENTS`, em `lib/booking-total.ts`. O array `prices` em `lib/services.ts` ainda está vazio; a seção de Preços será montada em uma tarefa futura.
 
-### Depoimentos, Sobre, Atendimento e Rodapé
+### Depoimentos, Sobre e Rodapé
 
 - Depoimentos: preencha `lib/testimonials.ts` e implemente `components/sections/testimonials.tsx`.
 - Sobre: implemente `components/sections/about.tsx`.
-- Atendimento: implemente `components/sections/attendance.tsx` usando os dados de `lib/site-config.ts`.
+- Atendimento: implementado em `components/sections/attendance.tsx`; produtos e formas de pagamento vêm de `lib/site-config.ts`. Falta a foto real do estúdio.
 - Rodapé: implemente `components/sections/footer.tsx` com Instagram, WhatsApp e cidade.
 
 ## Checklist de publicação na Vercel
@@ -215,7 +216,7 @@ A taxa de atendimento a domicílio fica em `HOME_VISIT_FEE_CENTS`, em `lib/booki
 | Tabela de preços | Array vazio e seção ainda não implementada | `lib/services.ts` e `components/sections/prices.tsx` |
 | Textos de Sobre | Seção ainda não implementada | `components/sections/about.tsx` |
 | Depoimentos | Array vazio e seção ainda não implementada | `lib/testimonials.ts` e `components/sections/testimonials.tsx` |
-| Atendimento | Dados em `site-config`, seção ainda não implementada | `components/sections/attendance.tsx` |
+| Atendimento | Seção implementada; a imagem do estúdio é uma composição com a logo até existir foto real, e as marcas de produto precisam de confirmação de grafia | `components/sections/attendance.tsx` e `lib/site-config.ts` |
 | Rodapé | Ainda não implementado | `components/sections/footer.tsx` |
 | Fotos | 12 fotos reais já estão em uso; restam SVGs antigos não referenciados | `public/portfolio/` e `lib/portfolio.ts` |
 | Descrições de alguns serviços | Marcadas com `TODO` para confirmar o texto oficial | `lib/services.ts` |

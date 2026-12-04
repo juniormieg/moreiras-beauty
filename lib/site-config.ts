@@ -67,6 +67,14 @@ export const siteConfig = {
     studio: "Estúdio em Coreaú-CE",
     home: "Atendimento a domicílio",
   },
+  /** Professional product lines used in the studio. */
+  // TODO: confirmar a grafia oficial de cada marca e a autorização de uso do nome.
+  products: [
+    "Rigolim",
+    "Joaquim Professional",
+    "RG Professional",
+    "Cadiveu",
+  ],
   paymentMethods: ["Pix", "Dinheiro", "Cartão"],
 } as const;
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BookingProvider } from "@/components/booking-context";
+import { Attendance } from "@/components/sections/attendance";
 import { Booking } from "@/components/sections/booking-section";
 import { Hero } from "@/components/sections/hero";
 import { Portfolio } from "@/components/sections/portfolio";
@@ -52,6 +53,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Portfolio />
+        <Attendance />
         <Booking />
       </main>
       <WhatsAppButton />
