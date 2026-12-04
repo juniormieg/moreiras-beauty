@@ -50,10 +50,10 @@ export function Portfolio() {
     <section
       id="portfolio"
       aria-labelledby="portfolio-title"
-      className="scroll-mt-8 border-t border-border/60"
+      className="scroll-mt-24 border-t border-border/60"
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-8 sm:py-20 lg:py-24">
-        <div className="max-w-2xl animate-in fade-in-0 slide-in-from-bottom-2 duration-500 motion-reduce:animate-none">
+        <div className="max-w-2xl" data-reveal>
           <h2
             id="portfolio-title"
             className="font-heading text-[clamp(2rem,5vw,3.25rem)] leading-[1.08] font-light text-balance text-foreground"
@@ -69,6 +69,7 @@ export function Portfolio() {
         <div
           role="group"
           aria-label="Filtrar trabalhos por categoria"
+          data-reveal
           className="mt-8 flex flex-wrap gap-2 sm:mt-10 sm:gap-1.5"
         >
           {filters.map((filter) => {
@@ -81,7 +82,7 @@ export function Portfolio() {
                 onClick={() => handleFilterChange(filter.value)}
                 aria-pressed={isActive}
                 className={cn(
-                  "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-3.5 sm:text-base",
+                  "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm font-medium transition-[scale] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:active:scale-100 sm:px-3.5 sm:text-base",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border text-muted-foreground hover:border-copper/50 hover:text-copper-deep",
@@ -108,10 +109,14 @@ export function Portfolio() {
         ) : (
           <ul
             key={activeFilter}
-            className="mt-6 grid animate-in grid-cols-2 gap-3 fade-in-0 slide-in-from-bottom-2 duration-500 motion-reduce:animate-none sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
+            className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
           >
             {visibleItems.map((item, index) => (
-              <li key={item.src}>
+              <li
+                key={item.src}
+                data-reveal
+                style={{ animationDelay: `${Math.min(index * 50, 300)}ms` }}
+              >
                 <button
                   type="button"
                   onClick={(event) => {

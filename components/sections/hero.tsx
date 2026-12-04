@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { heroImage } from "@/lib/portfolio";
+import { HeroCarousel } from "@/components/sections/hero-carousel";
 import { siteConfig } from "@/lib/site-config";
 
 export function Hero() {
   return (
-    <section id="inicio" aria-labelledby="hero-title" className="scroll-mt-8">
+    <section id="inicio" aria-labelledby="hero-title" className="scroll-mt-24">
       <div className="mx-auto grid w-full max-w-6xl gap-14 px-6 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pt-16 lg:pb-28">
         <div className="max-w-xl">
           <h1
@@ -45,7 +45,10 @@ export function Hero() {
             >
               <a href="#portfolio">
                 Ver trabalhos
-                <ArrowDown className="size-4" aria-hidden="true" />
+                <ArrowDown
+                  className="size-4 transition-transform duration-300 group-hover/button:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/button:translate-y-0"
+                  aria-hidden="true"
+                />
               </a>
             </Button>
           </div>
@@ -58,15 +61,7 @@ export function Hero() {
           />
 
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-arch bg-muted">
-            <Image
-              src={heroImage.src}
-              alt={heroImage.alt}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 640px) 416px, 90vw"
-              className="object-cover"
-            />
+            <HeroCarousel />
           </div>
 
           <div

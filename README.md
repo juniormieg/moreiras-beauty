@@ -28,9 +28,10 @@ Sugestão de capturas: página inicial no topo e formulário de agendamento pree
 
 ## Funcionalidades
 
-- Hero com foto em moldura de arco e chamada para o WhatsApp.
+- Hero com carrossel automático de fotos em moldura de arco e chamada para o WhatsApp.
 - Cards de serviços com botão que já inicia o agendamento com o serviço escolhido.
 - Portfólio com filtro por categoria, grid responsivo e lightbox com navegação por teclado.
+- Header fixo com blur ao rolar, revelação suave das seções e micro-interações nos cards e botões.
 - Agendamento em três etapas:
   1. escolha dos serviços e quantidades;
   2. dados do evento, local, data, horário e observações;
@@ -153,12 +154,12 @@ Os dois arquivos foram recortados de `public/portfolio/logoOficial.jpeg`, que pe
 
 1. Coloque as imagens em `public/portfolio/` (de preferência em proporção **4:5**, com boa compressão).
 2. Atualize `lib/portfolio.ts`:
-   - `heroImage` para a foto do topo;
-   - o array `portfolio` com `src`, `category` e um `alt` descritivo;
+   - o array `portfolio` com `src`, `category` e um `alt` descritivo; ele alimenta tanto o carrossel do hero quanto a grade do portfólio;
+   - `heroImage` para a imagem usada no JSON-LD;
    - `portfolioCategories` se criar ou renomear categorias.
 3. Remova da pasta e do array as fotos que não serão mais usadas.
 
-As imagens são servidas com `next/image`, então tamanhos e formatos são otimizados automaticamente.
+O carrossel do hero percorre todas as fotos do array `portfolio` em sequência, com transição automática. As imagens são servidas com `next/image`, então tamanhos e formatos são otimizados automaticamente.
 
 ### Preços e serviços
 

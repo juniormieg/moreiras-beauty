@@ -4,6 +4,7 @@ import { Booking } from "@/components/sections/booking-section";
 import { Hero } from "@/components/sections/hero";
 import { Portfolio } from "@/components/sections/portfolio";
 import { Services } from "@/components/sections/services";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { siteConfig } from "@/lib/site-config";
@@ -46,7 +47,8 @@ export default function Home() {
   return (
     <BookingProvider>
       <SiteHeader />
-      <main id="conteudo" className="flex-1">
+      <ScrollReveal />
+      <main id="conteudo" className="scroll-mt-24 flex-1">
         <Hero />
         <Services />
         <Portfolio />
